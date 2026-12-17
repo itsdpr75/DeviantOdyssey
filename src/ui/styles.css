@@ -1,0 +1,181 @@
+:root {
+  color-scheme: dark;
+  font-family: "IBM Plex Mono", "Cascadia Mono", "DejaVu Sans Mono", monospace;
+  background: #05090b;
+  color: #d6ddda;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  user-select: none;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.brand {
+  position: fixed;
+  top: 24px;
+  left: 28px;
+  pointer-events: none;
+  text-shadow: 0 2px 12px #000;
+}
+
+.brand__engine {
+  color: #87a59f;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.brand h1 {
+  margin: 6px 0 0;
+  color: #e0e5df;
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.boot-panel {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  max-width: min(620px, calc(100vw - 56px));
+  padding: 13px 16px;
+  border-left: 2px solid #769f90;
+  background: rgb(5 12 14 / 88%);
+  backdrop-filter: blur(8px);
+}
+
+.boot-panel__indicator {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #9ec7b4;
+  box-shadow: 0 0 12px #74b99b;
+}
+
+.boot-panel[data-state="error"] {
+  border-color: #bd685c;
+}
+
+.boot-panel[data-state="error"] .boot-panel__indicator {
+  background: #e48678;
+  box-shadow: 0 0 12px #bd685c;
+}
+
+.boot-panel p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.boot-panel .boot-panel__detail {
+  margin-top: 3px;
+  color: #8d9b96;
+  font-size: 10px;
+}
+
+.controls-hint {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  gap: 8px;
+  min-width: min(420px, calc(100vw - 40px));
+  padding: 18px 22px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgb(118 159 144 / 45%);
+  background: rgb(5 12 14 / 86%);
+  text-align: center;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.controls-hint strong {
+  color: #dce6df;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.controls-hint span {
+  color: #8fa59d;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgb(218 230 221 / 65%);
+  box-shadow: 0 0 4px #000;
+  pointer-events: none;
+}
+
+.diagnostics {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: min(520px, calc(100vw - 40px));
+  color: #91a49e;
+  background: rgb(5 12 14 / 88%);
+  font-size: 10px;
+}
+
+.diagnostics summary {
+  padding: 8px 10px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+}
+
+.diagnostics pre {
+  max-height: 260px;
+  margin: 0;
+  padding: 0 12px 12px;
+  overflow: auto;
+  user-select: text;
+  white-space: pre-wrap;
+}
+
+.retry-button {
+  position: fixed;
+  bottom: 108px;
+  left: 28px;
+  padding: 10px 14px;
+  border: 1px solid #855a52;
+  background: #1a1111;
+  color: #e1c3ba;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
